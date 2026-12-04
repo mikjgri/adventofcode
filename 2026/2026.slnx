@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="01/01.csproj" />
   <Project Path="02/02.csproj" Id="322dedb9-b96c-418a-a672-fa336615bbab" />
+  <Project Path="03/03.csproj" Id="b8f45b13-2439-4209-8e90-5f5a449bd27e" />
   <Project Path="CommonLib/CommonLib.csproj" />
 </Solution>
