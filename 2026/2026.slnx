@@ -3,5 +3,6 @@
   <Project Path="02/02.csproj" Id="322dedb9-b96c-418a-a672-fa336615bbab" />
   <Project Path="03/03.csproj" Id="b8f45b13-2439-4209-8e90-5f5a449bd27e" />
   <Project Path="04/04.csproj" Id="67ce27fb-7c84-4bb1-8e21-b2fad0561e43" />
+  <Project Path="05/05.csproj" Id="c6bea387-4e5f-40c3-9ba2-4e6ab9c30c99" />
   <Project Path="CommonLib/CommonLib.csproj" />
 </Solution>
