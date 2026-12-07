@@ -1,0 +1,56 @@
+using CommonLib.Solvers;
+using System.Reflection.Metadata.Ecma335;
+
+public class Task1(string[] input) : BaseTask()
+{
+    protected override object Solve()
+    {
+        List<(string pos, string instruction)> insructions = [.. input.Select(line =>
+        {
+            var s = line.Split(" is ");
+            return (s[0], s[1]);
+        })];
+
+        (int x, int y) findCoordinates(string position)
+        {
+            var allPosInstructions = insructions.Where(i => i.pos == position).Select(i => i.instruction);
+
+            var atInstruction = findInstructionMatching("at ");
+            if (atInstruction != null) //Example: A is at 10606,13707
+            {
+                var coordinates = atInstruction.Split("at")[1].Split(",", StringSplitOptions.TrimEntries);
+                return (int.Parse(coordinates[0]), int.Parse(coordinates[1]));
+            }
+
+            var betweenInstruction = findInstructionMatching("between");
+            if (betweenInstruction != null) //Example: D is between E and B
+            {
+                var positions = betweenInstruction.Split("between")[1].Split("and", StringSplitOptions.TrimEntries);
+                var pos1 = findCoordinates(positions[0]);
+                var pos2 = findCoordinates(positions[1]);
+                return ((pos1.x + pos2.x) / 2, (pos1.y + pos2.y) / 2);
+            }
+
+            var fromInstruction = findInstructionMatching("from");
+            if (fromInstruction != null) //Example: B is +17,-161 from A
+            {
+                var split = fromInstruction.Split("from", StringSplitOptions.TrimEntries);
+                var relatedPosition = findCoordinates(split[1]);
+
+                var coordinateDiffs = split[0].Split(",", StringSplitOptions.TrimEntries).Select(s => int.Parse(s)).ToArray();
+                return (relatedPosition.x + coordinateDiffs[0], relatedPosition.y + coordinateDiffs[1]);
+            }
+            else
+            {
+                throw new Exception("Oh noes. Me stupid?");
+            }
+
+            string? findInstructionMatching(string pattern)
+            {
+                return allPosInstructions.FirstOrDefault(pi => pi.Contains(pattern));
+            }
+        }
+        var shovelPos = findCoordinates("SHOVEL");
+        return $"{shovelPos.x},{shovelPos.y}";
+    }
+}

@@ -3,7 +3,7 @@ using CommonLib.Solvers;
 
 public class Task2(string[] input) : BaseTask()
 {
-    protected override object Solve()
+    protected override object Solve() //WIP
     {
         var relations = new HashSet<(int, int)>();
         foreach (var line in input)
@@ -48,7 +48,7 @@ public class Task2(string[] input) : BaseTask()
         }
         grid.Visualize();
 
-        var l1 = grid.First(g => g.First())
+        //var l1 = grid.First(g => g.First())
 
         return 0;
     }
