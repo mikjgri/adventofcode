@@ -46,10 +46,76 @@ public class Task2(string[] input) : BaseTask()
                 buildingBlocks.Remove(next.Key);
             }
         }
-        grid.Visualize();
 
-        //var l1 = grid.First(g => g.First())
+        for (var i = 0; i <= 1; i++)
+        {
+            for (var y = 0; y < 4; y++)
+            {
+                grid = Rotate90(grid);
+                var posId2026 = FindId2026(grid);
+                if (posId2026 != default)
+                {
+                    return $"{posId2026.x},{posId2026.y}";
+                }
+            }
+            grid = Flip(grid);
+        }
+        return "Boo hoo :(";
 
-        return 0;
+        List<List<int>> Rotate90(List<List<int>> grid)
+        {
+            var rows = grid.Count;
+            var cols = grid[0].Count;
+
+            var result = new List<List<int>>();
+
+            for (int x = 0; x < cols; x++)
+            {
+                var row = new List<int>();
+
+                for (int y = rows - 1; y >= 0; y--)
+                    row.Add(grid[y][x]);
+
+                result.Add(row);
+            }
+
+            return result;
+        }
+        List<List<int>> Flip(List<List<int>> grid)
+        {
+            return [.. grid.Select(row => row.AsEnumerable().Reverse().ToList())];
+        }
+        (int x, int y) FindId2026(List<List<int>> grid)
+        {
+            (int x, int y) id1Pos = (47, 30);
+            (int x, int y) id2Pos = (29, 59);
+            (int x, int y) id3Pos = (56, 35);
+
+            var gridId1Pos = FindPosInGrid(1, grid);
+            var diffId1 = (gridId1Pos.x - id1Pos.x, gridId1Pos.y - id1Pos.y);
+
+            var gridId2Pos = FindPosInGrid(2, grid);
+            var diffId2 = (gridId2Pos.x - id2Pos.x, gridId2Pos.y - id2Pos.y);
+
+            var gridId3Pos = FindPosInGrid(3, grid);
+            var diffId3 = (gridId3Pos.x - id3Pos.x, gridId3Pos.y - id3Pos.y);
+
+            var gridId2026Pos = FindPosInGrid(2026, grid);
+
+            return (diffId1 == diffId2 && diffId1 == diffId3 ? (gridId2026Pos.x - diffId1.Item1, gridId2026Pos.y - diffId1.Item2) : default);
+        }
+        (int x, int y) FindPosInGrid(int id, List<List<int>> grid)
+        {
+            for (int y = 0; y < grid.Count; y++)
+            {
+                int x = grid[y].IndexOf(id);
+
+                if (x != -1)
+                    return (x, y);
+            }
+
+            return (-1, -1);
+        }
+
     }
 }
