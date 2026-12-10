@@ -7,5 +7,6 @@
   <Project Path="06/06.csproj" Id="c5603ac0-2762-4eb0-9237-cbd15f48de97" />
   <Project Path="07/07.csproj" Id="5e61e7ec-5ba8-4776-bb8b-9f7c9779551c" />
   <Project Path="08/08.csproj" Id="e8c5135d-3899-45b1-bdf3-ce01dab68603" />
+  <Project Path="10/10.csproj" Id="cd25713f-0814-480d-96f9-b291ebe669ab" />
   <Project Path="CommonLib/CommonLib.csproj" />
 </Solution>
